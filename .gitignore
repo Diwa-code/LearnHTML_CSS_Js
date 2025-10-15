@@ -3,13 +3,30 @@
 Thumbs.db
 desktop.ini
 
-# IDE / Editor
+# Editor / IDE
 .vscode/
 .idea/
-*.log
 
-# Cache / temp files
-*.tmp
-*.swp
-*.bak
+# Logs / temp
 *.log
+*.tmp
+*.bak
+*.swp
+
+# Build / output (jika ada)
+dist/
+build/
+.cache/
+node_modules/
+
+# Environment / secret files
+.env
+.env.local
+.env.*
+
+# Large media or export files
+*.mp4
+*.mov
+*.avi
+*.zip
+*.rar
