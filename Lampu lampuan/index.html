@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cetrak Cetrek lampu</title>
+</head>
+
+<body>
+    <img src = "assets/images/off.gif" alt ="" id="lampu"/> <!-- untuk menampilkan gambar dan set id untuk mengubah gambar nantinya-->
+    <h1>Tekan Tombol Di Bawah Ini Untuk Menyalakan Atau Mematikan Lampu</h1>
+    <button onclick="saklar()"> <!-- ketika buton Lampu Nyala di klik maka akan menjalankan fungsi saklar()-->
+        Lampu Nyala
+    </button>
+    <button onclick="saklar2 ()"> Lampu Mati </button> <!-- sama seperti di atas -->
+    <button onclick="saklar3()"> Lampu Hijau </button>
+    <button onclick="saklar4()"> Lampu Biru </button>
+
+    <script>
+        function saklar () { // fungsi saklar
+        let lampu1 = document.getElementById ("lampu"); // membuat variable lampu1 dengan mengambil id lampu
+        //  untuk menampilkan gambar lampu1
+        console.log (lampu1.src); // console log untuk menampilkan lampu dan tambahkan src karena image
+        lampu1.src = 'assets/images/on.gif'; // kemudian lampu1.src = nama letak file lampu pada laptop kita dan nama filenya
+        }
+
+        function saklar2 (){
+            let lampu2 = document.getElementById ("lampu"); // konsepnya sama seperti lampu 1
+            console.log (lampu2.src);
+            lampu2.src ='assets/images/off.gif'
+            
+        }
+
+        function saklar3 (){
+            let lampu3 = document.getElementById ("lampu");
+            console.log (lampu3.src);
+            lampu3.src = 'assets/images/lampuhijau.jpeg'
+        }
+
+        function saklar4 (){
+            let lampu4 = document.getElementById ("lampu");
+            console.log (lampu4.src);
+            lampu4.src = 'assets/images/lampubiru.jpeg'
+        }
+
+
+    </script>
+</body>
+</html>

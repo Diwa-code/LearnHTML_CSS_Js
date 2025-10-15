@@ -1,0 +1,14 @@
+{
+  "name": "nodejs",
+  "version": "1.0.0",
+  "description": "testing",
+  "main": "index.js",
+  "scripts": {
+    "nyala" : "nodemon index.js"
+  },
+  "keywords": [
+    "anjay"
+  ],
+  "author": "diwa",
+  "license": "ISC"
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menambahkan video</title>
+</head>
+<style>
+    /* Rapikan semua elemen:
+   - Hilangkan jarak bawaan
+   - Gunakan border-box agar ukuran elemen lebih mudah diatur */
+*, html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Wadah utama:
+   - Maksimal lebarnya setengah layar
+   - Diletakkan di tengah
+   - Dijadikan posisi relative agar anaknya (yang absolute) bisa diatur posisinya */
+.container {
+  max-width: 50%;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Tombol di atas video (format HTML biasa):
+   - Tanpa garis pinggir
+   - Ada ruang di dalam tombol
+   - Tulisan besar, tebal, ujung membulat
+   - Kursor berubah jadi tangan saat diarahkan */
+.kupluk {
+    background-color: crimson;
+    text-decoration: none;
+  border: red;
+  padding: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 8px;
+  color: black;
+  margin-bottom: 4px;
+}
+
+/* Supaya video:
+   - Tampil penuh sebagai blok
+   - Lebarnya selalu mengikuti container */
+video {
+  display: block;
+  width: 100%;
+}
+
+/* Wadah untuk tombol kontrol video:
+   - Ditempatkan di pojok kiri bawah container */
+.video-component {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+/* Gaya umum untuk semua tombol kontrol video:
+   - Tanpa garis pinggir
+   - Ada ruang di dalam tombol
+   - Tulisan besar, tebal, ujung membulat
+   - Jarak antar tombol 5px */
+.btn {
+  border: none;
+  padding: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 8px;
+  margin: 5px;
+}
+
+/* Tombol play: latar merah, tulisan putih */
+.btn-play {
+  background-color: red;
+  color: white;
+}
+
+/* Tombol pause: latar biru, tulisan putih */
+.btn-pause {
+  background-color: blue;
+  color: white;
+}
+
+/* Tombol minimize: latar abu gelap, tulisan putih */
+.btn-minimize {
+  background-color: #222;
+  color: white;
+}
+
+</style>
+
+<body>
+
+
+    <div class = "container">
+        <button onclick="window.location.href='formatvidiocontrol.html'" class="kupluk">format HTML biasa</button>
+
+        
+        <video>
+            <source src ="footage.mp4" type = "video/mp4" /> 
+        </video>
+    
+        <div class="video-component">
+            <button onclick = "play()" class ="btn btn-play"> PLAY </button>
+            <button onclick = "pause()" class = "btn btn-pause"> PAUSE </button>
+            <button onclick = "minimize()" class = "btn btn-minimize"> MINIMIZE </button>
+        </div>
+    </div>
+</body>
+
+<script>
+    const video = document.querySelector ("video")
+    function play (){
+        console.log("playing")
+        video.play()
+    }
+    function pause (){
+        console.log ("pausing")
+        video.pause()
+    }
+    function minimize () {
+        console.log("minimizing")
+        video.requestPictureInPicture()
+    }
+</script>
+</html>

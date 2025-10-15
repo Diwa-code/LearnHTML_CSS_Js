@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Menghubungkan file CSS eksternal -->
+    <link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+    <!-- Container utama untuk semua konten -->
+    <div class="container">
+        <!-- Judul di bagian atas -->
+        <div class="title"> pilih warna</div>
+
+        <!-- Kotak yang menampung lingkaran warna -->
+        <div class="box">
+            <!-- Lingkaran warna merah -->
+            <div class="circle red"></div>
+            <!-- Lingkaran warna biru -->
+            <div class="circle blue"></div>
+            <!-- Lingkaran warna hijau -->
+            <div class="circle green"></div>
+            <!-- Lingkaran warna hitam -->
+            <div class="circle black"></div>
+            <!-- Lingkaran warna putih -->
+            <div class="circle white"></div>
+        </div>
+    </div>
+
+    <script>
+        // Ambil semua elemen dengan class "circle"
+        const circles = document.querySelectorAll(".circle");
+
+        // Tambahkan event listener untuk setiap lingkaran
+        circles.forEach(circle => {
+            circle.addEventListener("click", (style) => {
+                // Ambil warna background dari lingkaran yang diklik
+                const computedStyle = window.getComputedStyle(style.target);
+                const selectedColor = computedStyle.backgroundColor;
+
+                // Ubah background body sesuai warna yang dipilih
+                document.body.style.backgroundColor = selectedColor;
+
+                // Ambil elemen title
+                const title = document.querySelector(".title");
+
+                // Jika warna hitam, ubah teks title jadi putih supaya tetap kelihatan
+                if (selectedColor === "rgb(0, 0, 0)") {
+                    title.style.color = "white";
+                } else {
+                    // Jika bukan hitam, kembalikan warna teks ke hitam
+                    title.style.color = "black";
+                }
+            })
+        });
+    </script>
+</body>
+</html>

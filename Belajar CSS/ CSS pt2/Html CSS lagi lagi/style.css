@@ -1,0 +1,98 @@
+*, html, body{
+    padding:0px;
+    margin:0px;
+}
+
+header {
+    background-color:rgb(13, 13, 155);
+    padding: 15px;
+}
+
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+ a {
+    color:white;
+ }
+
+.logo{
+    margin-right: auto;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all .5s ease 0s;
+}
+
+.logo:hover{
+    color: tomato;
+    transform: rotate(2deg);
+}
+
+.kanan{
+    margin-right: 42px;
+    display:flex;
+    gap: 20px;
+    cursor: pointer;
+    font-size: small;
+}
+
+.jasaKontak {
+    transition: all .5s ease 0s;
+    display: inline-block;
+}
+
+.jasaKontak:hover {
+    color: tomato;
+    transform: rotate(2deg);
+}
+
+.follow{
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: small;
+    padding: 6px;
+    background-color: tomato;
+    transition: all .5s ease 0s;
+}
+
+.follow:hover {
+    color: tomato;
+    background-color:rgb(13, 13, 155) ;
+}
+
+.container {
+    max-width: 1200px;
+    margin:auto;
+    padding: 70px;
+}
+
+.intro{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+}
+
+.title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.deskripsi {
+    font-size : 24px;
+    font-weight: bolder;
+}
+
+.photo1 {
+    width: 90%;
+    max-width: 500px;
+    height: auto;
+    padding: 10px;
+}
+
+

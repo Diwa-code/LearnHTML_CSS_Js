@@ -1,0 +1,83 @@
+*, body, html {
+margin : 0;
+padding : 0;
+font-family: 'silkscreen', 'Courier New', Courier, monospace; /* untuk set awal styleing agar konten berada dipaling pinggir*/
+}
+
+:root {
+    --bg-primary : rgb(182, 5, 5);
+    --bg-secondary: rgb(255, 255, 255);
+    --bg-third: black;
+    --bg-forth: rgb(247, 229, 194); /* set warna apa saja yang ingin kita gunakan */ 
+}
+
+.container {
+    width: 100%; /* karena kontainer merupakan bungkusan paling dasar, maka widthnya 100% agar full screen*/
+    height: auto; /* Tingginya auto mengitu konten */ 
+    min-height: 100vh ; /* karena kontainer maka dibuat min Height atau tingginaya 100vh atau minimal full screen */ 
+    background-color: var(--bg-primary); /* bg primary diambil dari warna primary di root di atas */ 
+}
+
+.wrapper { 
+    display :flex; /* display flex untuk membuat semua konten yang ada di dalam wraper menjadi melebar atau horizontal*/
+    flex-wrap: wrap; /* saat web dikecilkan menjadi mode HP maka isi konten di dalam wrap akan turun ke bawah membentuk kolom baru*/
+    align-items: center; /* membuat semua item yang ada di dalam wrap menjadi ke tengah*/
+    justify-content: center; /* membuat semua konten menjadi ke tengah*/
+}
+
+.fa-youtube-play {
+    background-color: var(--bg-primary);
+}
+
+.content {
+    width: 40%; /* lebar masing masing konten yaitu 40% dari lebar wrap */
+    border : 1px solid white; /* memberikan border di masing masing konten */
+    margin : 5px; /* memberikan jarak antar konten*/
+    padding : 20px; /* memberikan jarak antar elemen di dalam konten*/ 
+    background-color: var(--bg-secondary); /* bg secondary dari root*/
+    color: var(--bg-third); /* bg third dari root*/
+    text-align: center; /* membuat semua text yang ada di dalam konten menjadi ke tengah*/
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.5); /* memberikan shadow pada masing masing konten*/
+}
+
+.poppins-regular {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400; 
+  font-style: normal; /* font dari google */
+}
+
+.icons {
+    font-size: 48px; /* size fotnya */
+    margin-top: 4px; /*memberikan jarak di atas font*/
+    color: var(--bg-primary); /*color root*/
+}
+
+.tombol {
+    background-color: var(--bg-forth); /* color root */
+    cursor: pointer; /* memberikan efek seperti ada tangan saat kursor menyentuh tombol*/
+    width: 100px; /*lebar tombol 100 pixel*/
+    margin-left: auto; 
+    margin-right: auto; /* set agar tombol berada di tengah tengah isi dari kontent (karena tombol derada dalam div konten)*/
+    font-size: 10px; /*ukuran font pada tombol*/
+    border-radius: 4px; /* memberikan efek dimana tombol agar tidak terlalu lancip unjungnya*/
+    display: block;
+    margin-top: 8px; /* jarak ke tas 8 px*/
+    text-align: center; /* M embuat semua text ke tengah*/
+    text-decoration: none; /*menghilangkan semua text dekorasi misalnya garisbawah pada text*/
+}
+
+.tombol:hover {
+    background-color: var(--bg-primary); /* ketika tombol dipencet maka akan berubah warna*/
+    color: var(--bg-secondary); /* ketika tombol di pencet maka warna teks akan berubah*/
+    -ms-transform : rotate(2deg); /* ketika teks depencet maka akan berotasi sebesar 2 derajat*/ 
+    transform : rotate(2deg); /*satu paket dengan di atasnya*/
+    transition: 0.3s ease-in-out; /* untuk membuat animasi transisi */
+
+}
+
+@media screen and (max-width: 476px) { /* ketika screen atau web lebarnya hanya 476px atau mode hp*/
+   .content {
+    width: 95%; /* maka width atau lebar dari konten akan berubah hanya 95% dari ukuran kontainer*/
+    }
+}
+

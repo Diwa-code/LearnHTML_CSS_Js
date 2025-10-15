@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>darkMode</title>
+    <link rel="stylesheet" href="style.css"> <!-- agar bisa di styling css sesuai nama file-->
+
+</head>
+<body>
+    <p id="pesan"></p>
+   
+    <div class = "container">
+        <p>
+            Hey Yo Bro
+        </p>
+
+
+
+
+        <nav> 
+            <a href = "#" onclick = "lightMode()">Mode light </a> <!-- kenapa isi href # karena <a merupakan 
+            navigasi yang harus menuju ke sesuatu karena kita tidak mau menuju ke link manapun maka gunakan # untuk tetap di halaman-->
+            <!-- <a untuk membuat isian dari navbarnya, 
+            bisa juga dibuat <button untuk menampilkan buuton pada nvbarnya--> 
+            <a onclick = "darkMode()">Mode Dark</a> <!-- maksud dari onclick, ketika tombol di klik maka akan menjalankan fungsi darkMode()-->
+            <a onclick = "gabutMode()">Mode King EMYU</a>
+        </nav> <!-- nav ini untuk membuat navbar default htmlnya-->
+    </div>
+
+    <script>
+        let body = document.body; // untuk inisialisasi variable body
+        let pesanTimeout; // variabel global untuk menyimpan timer aktif
+
+
+        function showPesan(teks, warnaTeks) { // fungsi untuk menampilkan pesan agar pesan tidak bertabrakan
+            let pesan = document.getElementById("pesan"); // di ambil dari id pesan pada html
+            
+            // Jika ada timer sebelumnya, batalkan dulu
+            clearTimeout(pesanTimeout);
+
+            // Tampilkan pesan baru
+            pesan.innerText = teks; 
+            pesan.style.color = warnaTeks;
+            pesan.style.display = "block";
+
+            // Sembunyikan setelah 3 detik
+            pesanTimeout = setTimeout(() => {
+            pesan.style.display = "none";
+            }, 1000);
+        }
+
+
+       function darkMode(){
+        console.log (' DarkMode di click ') // ngetes di js console
+        body.classList.add("dark") //menambahkan fitur dark yang sudah di edit di css ketika tombol di klik
+        body.classList.remove("warnamerah"); // menghilangkan warnah merah di css ketika di klik
+        body.classList.remove("light"); // menghilangkan warna 
+        showPesan ("Kamu Beralih ke Mode DarkMode", "white" ); // memanggil fungsi showPesan dengan parameter teks dan warna teks
+       }
+
+       function lightMode ( ){
+        console.log ('LightMode di Click')
+        body.classList.remove("dark")
+        body.classList.remove("warnamerah");
+        body.classList.add("light")
+        showPesan ("Kamu Kembali ke Mode Normal", "black" );
+        
+       }
+
+       function gabutMode (){
+        body.classList.remove("dark");
+        body.classList.remove("light");
+        body.classList.add("warnamerah");
+        showPesan ("kamu Dalam Mode EMYU 🔴🔴🔴🔥", "white" );
+       }
+
+    </script>
+
+    
+</body>
+</html>

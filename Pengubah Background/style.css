@@ -1,0 +1,71 @@
+/* Reset margin dan padding bawaan semua elemen, serta atur box-sizing supaya ukuran padding/border dihitung dengan benar */
+*, html, body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    transition: all 0.4s ease-in-out;
+}
+
+/* Container utama: lebarnya 100%, tingginya 100% viewport, konten ditengah secara vertikal dan horizontal */
+.container {
+    width: 100%;
+    height: 100vh; /* 100% tinggi layar */
+    display: flex;
+    flex-direction: column; /* susun anak-anak ke bawah */
+    justify-content: center; /* posisikan di tengah vertikal */
+    align-items: center; /* posisikan di tengah horizontal */
+}
+
+/* Judul: gunakan font cantik, ukuran besar, dan sedikit padding */
+.title {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 500;
+    font-size: 44px;
+    padding: 14px;
+}
+
+/* Box yang menampung semua lingkaran warna */
+.box {
+    width: 80%; /* lebar relatif terhadap parent */
+    display: flex; /* atur anak-anaknya (lingkaran) sejajar horizontal */
+    justify-content: space-evenly; /* jarak rata di antara lingkaran */
+    background-color: #f7f7f7; /* warna latar belakang box */
+    padding: 24px; /* ruang dalam di sekeliling lingkaran */
+    border-radius: 16px; /* sudut box agak membulat */
+}
+
+/* Style dasar untuk semua lingkaran */
+.circle {
+    width: 50px; /* lebar lingkaran */
+    height: 50px; /* tinggi lingkaran */
+    border-radius: 50%; /* buat bentuk jadi lingkaran sempurna */
+    cursor: pointer; /* ubah kursor jadi tangan saat di-hover */
+}
+
+/* Lingkaran warna merah */
+.red {
+    background-color: red;
+}
+
+/* Lingkaran warna biru */
+.blue {
+    background-color: blue;
+}
+
+/* Lingkaran warna hijau */
+.green {
+    background-color: green;
+}
+
+/* Lingkaran warna hitam */
+.black {
+    background-color: black;
+}
+
+/* Lingkaran warna putih */
+.white {
+    background-color: white;
+}
